@@ -1,8 +1,8 @@
-
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-// The product information we need from Supabase
+import { showNotification } from "@/features/notifications/utils/notificationEvents";
+
 type CartProduct = {
   id: number;
   title: string;
@@ -11,7 +11,6 @@ type CartProduct = {
   thumbnail: string;
 };
 
-// One product inside the cart
 export type CartItem = {
   productId: number;
   title: string;
@@ -21,7 +20,6 @@ export type CartItem = {
   quantity: number;
 };
 
-// Store state and available actions
 type CartStore = {
   items: CartItem[];
 
@@ -33,22 +31,24 @@ type CartStore = {
 
 export const useCartStore = create<CartStore>()(
   persist(
-    (set) => ({
-      // Initial state
+    (set, get) => ({
       items: [],
 
       // Add a product or increase its quantity
-      addItem: (product) =>
+      addItem: (product) => {
         set((state) => {
           const existingItem = state.items.find(
             (item) => item.productId === product.id
           );
-console.log(product)
+
           if (existingItem) {
             return {
               items: state.items.map((item) =>
                 item.productId === product.id
-                  ? { ...item, quantity: item.quantity + 1 }
+                  ? {
+                      ...item,
+                      quantity: item.quantity + 1,
+                    }
                   : item
               ),
             };
@@ -66,38 +66,69 @@ console.log(product)
           return {
             items: [...state.items, newItem],
           };
-        }),
+        });
 
-      // Remove a product completely
-      removeItem: (productId) =>
+        showNotification({
+          kind: "success",
+          title: "به سبد خرید اضافه شد",
+          description: product.title,
+          image: product.thumbnail,
+        });
+      },
+
+      // Completely remove a product
+      removeItem: (productId) => {
+        const item = get().items.find(
+          (item) => item.productId === productId
+        );
+
+        if (!item) return;
+
         set((state) => ({
           items: state.items.filter(
             (item) => item.productId !== productId
           ),
-        })),
+        }));
 
-      // Change product quantity
-      updateQuantity: (productId, quantity) =>
-        set((state) => {
-          if (quantity <= 0) {
-            return {
-              items: state.items.filter(
-                (item) => item.productId !== productId
-              ),
-            };
-          }
+        showNotification({
+          kind: "success",
+          title: "محصول از سبد خرید حذف شد",
+          description: item.title,
+          image: item.thumbnail,
+        });
+      },
 
-          return {
-            items: state.items.map((item) =>
-              item.productId === productId
-                ? { ...item, quantity }
-                : item
-            ),
-          };
-        }),
+      // Update quantity
+      updateQuantity: (productId, quantity) => {
+        const safeQuantity = Math.floor(quantity);
+
+        if (!Number.isFinite(safeQuantity) || safeQuantity <= 0) {
+          get().removeItem(productId);
+          return;
+        }
+
+        set((state) => ({
+          items: state.items.map((item) =>
+            item.productId === productId
+              ? { ...item, quantity: safeQuantity }
+              : item
+          ),
+        }));
+      },
 
       // Empty the entire cart
-      clearCart: () => set({ items: [] }),
+      clearCart: () => {
+        const hadItems = get().items.length > 0;
+
+        set({ items: [] });
+
+        if (hadItems) {
+          showNotification({
+            kind: "success",
+            title: "سبد خرید خالی شد",
+          });
+        }
+      },
     }),
 
     {

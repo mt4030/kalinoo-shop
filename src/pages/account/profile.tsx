@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+
+import { type ReactNode, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
@@ -73,8 +74,8 @@ async function getProductsByIds(
     throw error;
   }
 
-  // Supabase .in() does not guarantee the requested order.
-  // Restore the order from the supplied product IDs.
+  // Supabase .in() doesn't guarantee the requested order.
+  // Restore the original order.
   const productMap = new Map(
     (data ?? []).map((product) => [
       Number(product.id),
@@ -124,16 +125,29 @@ function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-2">
-        <span className="text-[#2457D6]">{icon}</span>
+    <div className="
+      mb-4 flex flex-wrap
+      items-center justify-between
+      gap-3 sm:mb-5
+    ">
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="shrink-0 text-[#2457D6]">
+          {icon}
+        </span>
 
-        <h2 className="text-base font-bold text-[#172554] sm:text-lg">
+        <h2 className="
+          truncate text-sm font-bold
+          text-[#172554] sm:text-lg
+        ">
           {title}
         </h2>
       </div>
 
-      {action}
+      {action && (
+        <div className="shrink-0">
+          {action}
+        </div>
+      )}
     </div>
   );
 }
@@ -154,26 +168,52 @@ function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-5">
-      <div className="mb-4 flex items-center justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2457D6]">
+    <div className="
+      min-w-0 rounded-xl
+      border border-[#E2E8F0]
+      bg-white p-3 shadow-sm
+      sm:p-5
+    ">
+      <div className="
+        mb-3 flex items-center
+        justify-between gap-2 sm:mb-4
+      ">
+        <div className="
+          flex h-9 w-9 shrink-0
+          items-center justify-center
+          rounded-xl bg-[#EFF6FF]
+          text-[#2457D6]
+          sm:h-10 sm:w-10
+        ">
           {icon}
         </div>
 
-        <span className="text-xs text-[#94A3B8]">
+        <span className="
+          hidden text-xs text-[#94A3B8]
+          sm:inline
+        ">
           آمار حساب
         </span>
       </div>
 
-      <p className="text-2xl font-bold text-[#172554]">
+      <p className="
+        break-words text-xl font-bold
+        text-[#172554] sm:text-2xl
+      ">
         {value}
       </p>
 
-      <p className="mt-1 text-sm font-medium text-[#334155]">
+      <p className="
+        mt-1 text-xs font-medium
+        text-[#334155] sm:text-sm
+      ">
         {title}
       </p>
 
-      <p className="mt-2 text-xs text-[#94A3B8]">
+      <p className="
+        mt-2 text-[11px] leading-5
+        text-[#94A3B8] sm:text-xs
+      ">
         {description}
       </p>
     </div>
@@ -192,8 +232,23 @@ function ProductCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-lg border border-[#E2E8F0] p-3 transition hover:border-[#93C5FD]">
-      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#EFF6FF] text-[#2457D6]">
+    <div className="
+      flex min-w-0 items-center gap-2
+      rounded-xl border border-[#E2E8F0]
+      p-2.5 transition
+      hover:border-[#93C5FD]
+      hover:bg-[#F8FAFC]
+      sm:gap-3 sm:p-3
+    ">
+      {/* Product image */}
+
+      <div className="
+        flex h-14 w-14 shrink-0
+        items-center justify-center
+        overflow-hidden rounded-lg
+        bg-[#EFF6FF] text-[#2457D6]
+        sm:h-16 sm:w-16
+      ">
         {product.thumbnail ? (
           <img
             src={product.thumbnail}
@@ -206,12 +261,21 @@ function ProductCard({
         )}
       </div>
 
+      {/* Product information */}
+
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-sm font-semibold text-[#172554]">
+        <p className="
+          line-clamp-2 break-words
+          text-xs font-semibold leading-6
+          text-[#172554] sm:text-sm
+        ">
           {product.title}
         </p>
 
-        <p className="mt-2 text-xs font-bold text-[#2457D6]">
+        <p className="
+          mt-1 break-words text-xs font-bold
+          text-[#2457D6] sm:text-sm
+        ">
           {formatPrice(
             product.price,
             product.discount_percentage
@@ -234,12 +298,23 @@ function EmptyState({
   icon: ReactNode;
 }) {
   return (
-    <div className="flex min-h-36 flex-col items-center justify-center gap-3 rounded-lg bg-[#F8FAFC] p-5 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2457D6]">
+    <div className="
+      flex min-h-36 flex-col
+      items-center justify-center
+      gap-3 rounded-xl
+      bg-[#F8FAFC] p-5
+      text-center
+    ">
+      <div className="
+        flex h-12 w-12
+        items-center justify-center
+        rounded-full bg-[#EFF6FF]
+        text-[#2457D6]
+      ">
         {icon}
       </div>
 
-      <p className="text-sm text-[#64748B]">
+      <p className="text-sm leading-6 text-[#64748B]">
         {message}
       </p>
     </div>
@@ -459,7 +534,9 @@ export default function Profile() {
 
       const { data, error } = await supabase
         .from("addresses")
-        .select("id, phone, full_address, is_default, created_at")
+        .select(
+          "id, phone, full_address, is_default, created_at"
+        )
         .eq("user_id", userId)
         .order("created_at", { ascending: false });
 
@@ -531,16 +608,20 @@ export default function Profile() {
   }
 
   // --------------------------------------------------
-  // Initial authentication loading
+  // Authentication loading
   // --------------------------------------------------
 
   if (isLoading) {
     return (
       <div
         dir="rtl"
-        className="flex min-h-[60vh] items-center justify-center bg-[#F8FAFC]"
+        className="
+          flex min-h-[60vh]
+          items-center justify-center
+          bg-[#F8FAFC] px-4
+        "
       >
-        <p className="text-sm text-[#64748B]">
+        <p className="text-center text-sm text-[#64748B]">
           در حال بارگذاری اطلاعات حساب...
         </p>
       </div>
@@ -554,84 +635,153 @@ export default function Profile() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#F8FAFC] pb-10 text-[#172554]"
+      className="
+        min-h-screen min-w-0
+        overflow-x-hidden
+        bg-[#F8FAFC]
+        pb-28 text-[#172554]
+        sm:pb-10
+      "
     >
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="
+        mx-auto w-full max-w-7xl
+        min-w-0 px-3 py-4
+        sm:px-6 sm:py-8
+        lg:px-8
+      ">
 
-        {/* Page heading */}
+        {/* ==========================================
+            PAGE HEADING
+        ========================================== */}
 
         <div
           id="overview"
-          className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+          className="
+            mb-5 flex min-w-0
+            flex-col justify-between
+            gap-3 sm:mb-6
+            sm:flex-row sm:items-center
+          "
         >
-          <div>
-            <p className="mb-2 text-sm text-[#64748B]">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs text-[#64748B] sm:text-sm">
               خانه / حساب کاربری
             </p>
 
-            <h1 className="text-2xl font-bold sm:text-3xl">
+            <h1 className="text-xl font-bold sm:text-3xl">
               حساب کاربری من
             </h1>
 
-            <p className="mt-2 text-sm text-[#64748B]">
+            <p className="mt-2 text-xs text-[#64748B] sm:text-sm">
               مدیریت اطلاعات شخصی و فعالیت‌های شما
             </p>
           </div>
 
           {isDemo && (
-            <span className="flex w-fit items-center gap-1 rounded-full bg-blue-50 px-3 py-2 text-xs font-semibold text-[#2457D6]">
+            <span className="
+              flex w-fit items-center gap-1
+              rounded-full bg-blue-50
+              px-3 py-2 text-xs
+              font-semibold text-[#2457D6]
+            ">
               <BadgeCheck size={15} />
               کاربر آزمایشی
             </span>
           )}
 
           {isAuthenticated && (
-            <span className="flex w-fit items-center gap-1 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">
+            <span className="
+              flex w-fit items-center gap-1
+              rounded-full bg-emerald-50
+              px-3 py-2 text-xs
+              font-semibold text-emerald-700
+            ">
               <BadgeCheck size={15} />
               مشتری عضو شده
             </span>
           )}
         </div>
 
-        {/* Session information */}
+        {/* ==========================================
+            SESSION INFORMATION
+        ========================================== */}
 
         {isDemo && (
-          <div className="mb-6 rounded-xl border border-blue-100 bg-[#EFF6FF] p-4">
+          <div className="
+            mb-5 rounded-xl
+            border border-blue-100
+            bg-[#EFF6FF] p-3 sm:mb-6 sm:p-4
+          ">
             <p className="text-sm font-semibold text-[#173B8F]">
               حساب آزمایشی
             </p>
 
-            <p className="mt-1 text-xs leading-6 text-[#475569]">
-              علاقه‌مندی‌ها و بازدیدهای اخیر این حساب در مرورگر شما ذخیره می‌شوند.
+            <p className="
+              mt-1 text-xs leading-6
+              text-[#475569]
+            ">
+              علاقه‌مندی‌ها و بازدیدهای اخیر این حساب
+              در مرورگر شما ذخیره می‌شوند.
             </p>
           </div>
         )}
 
         {isAuthenticated && (
-          <div className="mb-6 rounded-xl border border-blue-100 bg-[#EFF6FF] p-4">
+          <div className="
+            mb-5 rounded-xl
+            border border-blue-100
+            bg-[#EFF6FF] p-3 sm:mb-6 sm:p-4
+          ">
             <p className="text-sm font-semibold text-[#173B8F]">
               اطلاعات حساب واقعی
             </p>
 
-            <p className="mt-1 text-xs leading-6 text-[#475569]">
-              اطلاعات شخصی، علاقه‌مندی‌ها، بازدیدهای اخیر و آدرس‌های شما از پایگاه داده دریافت می‌شوند.
+            <p className="
+              mt-1 text-xs leading-6
+              text-[#475569]
+            ">
+              اطلاعات شخصی، علاقه‌مندی‌ها،
+              بازدیدهای اخیر و آدرس‌های شما
+              از پایگاه داده دریافت می‌شوند.
             </p>
           </div>
         )}
 
-        {/* Main layout */}
+        {/* ==========================================
+            MAIN LAYOUT
+        ========================================== */}
 
-        <div className="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+        <div className="
+          grid min-w-0 gap-4
+          lg:grid-cols-[250px_minmax(0,1fr)]
+          lg:gap-6
+        ">
 
-          {/* Sidebar */}
+          {/* ========================================
+              SIDEBAR
+          ======================================== */}
 
-          <aside className="h-fit rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-sm lg:sticky lg:top-24">
+          <aside className="
+            h-fit min-w-0
+            rounded-xl border border-[#E2E8F0]
+            bg-white p-3 shadow-sm
+            lg:sticky lg:top-24
+          ">
 
             {/* Customer identity */}
 
-            <div className="mb-4 flex items-center gap-3 border-b border-[#E2E8F0] px-2 pb-4 pt-2">
-
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#DBEAFE] text-[#2457D6]">
+            <div className="
+              mb-4 flex min-w-0
+              items-center gap-3
+              border-b border-[#E2E8F0]
+              px-2 pb-4 pt-2
+            ">
+              <div className="
+                flex h-12 w-12 shrink-0
+                items-center justify-center
+                overflow-hidden rounded-full
+                bg-[#DBEAFE] text-[#2457D6]
+              ">
                 {isAuthenticated && profile?.avatar_url ? (
                   <img
                     src={profile.avatar_url}
@@ -643,14 +793,17 @@ export default function Profile() {
                 )}
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold">
                   {customerName}
                 </p>
 
                 <p
                   dir="ltr"
-                  className="mt-1 truncate text-right text-xs text-[#94A3B8]"
+                  className="
+                    mt-1 truncate text-right
+                    text-xs text-[#94A3B8]
+                  "
                 >
                   {customerEmail}
                 </p>
@@ -659,22 +812,34 @@ export default function Profile() {
 
             {/* Navigation */}
 
-            <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+            <nav className="
+              grid grid-cols-2 gap-2
+              sm:grid-cols-3
+              lg:grid-cols-1
+            ">
               {menuItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   className="
-                    flex shrink-0 items-center gap-3
-                    rounded-lg px-3 py-3
-                    text-sm font-medium text-[#64748B]
-                    transition hover:bg-[#EFF6FF]
+                    flex min-w-0 items-center gap-2
+                    rounded-xl border border-transparent
+                    bg-[#F8FAFC] px-2.5 py-3
+                    text-xs font-medium
+                    text-[#64748B] transition
+                    hover:border-[#DBEAFE]
+                    hover:bg-[#EFF6FF]
                     hover:text-[#2457D6]
+                    sm:gap-3 sm:px-3 sm:text-sm
+                    lg:border-transparent
+                    lg:bg-transparent
                   "
                 >
-                  {item.icon}
+                  <span className="shrink-0">
+                    {item.icon}
+                  </span>
 
-                  <span className="whitespace-nowrap">
+                  <span className="min-w-0 truncate">
                     {item.label}
                   </span>
                 </a>
@@ -683,9 +848,15 @@ export default function Profile() {
 
             {/* Sign out */}
 
-            <div className="mt-4 border-t border-[#E2E8F0] pt-3">
+            <div className="
+              mt-4 border-t border-[#E2E8F0]
+              pt-3
+            ">
               {signOutError && (
-                <p className="mb-2 text-xs text-red-600">
+                <p className="
+                  mb-2 rounded-lg bg-red-50
+                  p-2 text-xs text-red-600
+                ">
                   {signOutError}
                 </p>
               )}
@@ -697,8 +868,10 @@ export default function Profile() {
                 className="
                   flex w-full items-center gap-3
                   rounded-lg px-3 py-3
-                  text-sm font-medium text-red-600
-                  transition hover:bg-red-50
+                  text-sm font-medium
+                  text-red-600 transition
+                  hover:bg-red-50
+                  disabled:cursor-not-allowed
                   disabled:opacity-50
                 "
               >
@@ -711,14 +884,24 @@ export default function Profile() {
             </div>
           </aside>
 
-          {/* Main content */}
+          {/* ========================================
+              MAIN CONTENT
+          ======================================== */}
 
-          <div className="min-w-0 space-y-6">
+          <div className="
+            min-w-0 space-y-4
+            sm:space-y-6
+          ">
 
-            {/* Real statistics */}
+            {/* ======================================
+                STATISTICS
+            ====================================== */}
 
-            <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-
+            <section className="
+              grid min-w-0
+              grid-cols-2 gap-3
+              sm:grid-cols-3 sm:gap-4
+            ">
               <StatCard
                 title="علاقه‌مندی‌ها"
                 value={favoriteIds.length.toLocaleString("fa-IR")}
@@ -745,11 +928,19 @@ export default function Profile() {
               />
             </section>
 
-            {/* Account information */}
+            {/* ======================================
+                ACCOUNT INFORMATION
+            ====================================== */}
 
             <section
               id="account-info"
-              className="scroll-mt-24 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6"
+              className="
+                min-w-0 scroll-mt-24
+                rounded-xl border
+                border-[#E2E8F0]
+                bg-white p-3 shadow-sm
+                sm:p-6
+              "
             >
               <SectionHeading
                 title="اطلاعات حساب کاربری"
@@ -757,7 +948,9 @@ export default function Profile() {
               />
 
               {profileQuery.isLoading && (
-                <p className="mb-4 text-sm text-[#64748B]">
+                <p className="
+                  mb-4 text-sm text-[#64748B]
+                ">
                   در حال دریافت اطلاعات پروفایل...
                 </p>
               )}
@@ -765,46 +958,64 @@ export default function Profile() {
               {profileQuery.error && (
                 <p
                   role="alert"
-                  className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600"
+                  className="
+                    mb-4 rounded-lg bg-red-50
+                    p-3 text-sm text-red-600
+                  "
                 >
                   دریافت اطلاعات پروفایل ناموفق بود.
                   لطفاً صفحه را دوباره بارگذاری کنید.
                 </p>
               )}
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="
+                grid min-w-0
+                grid-cols-1 gap-5
+                sm:grid-cols-2
+              ">
 
                 {/* Full name */}
 
-                <div>
+                <div className="min-w-0">
                   <p className="mb-2 text-xs text-[#94A3B8]">
                     نام و نام خانوادگی
                   </p>
 
-                  <div className="flex items-center gap-2 text-sm font-medium">
+                  <div className="
+                    flex min-w-0 items-center
+                    gap-2 text-sm font-medium
+                  ">
                     <UserRound
                       size={17}
-                      className="text-[#64748B]"
+                      className="shrink-0 text-[#64748B]"
                     />
 
-                    {customerName}
+                    <span className="break-words">
+                      {customerName}
+                    </span>
                   </div>
                 </div>
 
                 {/* Email */}
 
-                <div>
+                <div className="min-w-0">
                   <p className="mb-2 text-xs text-[#94A3B8]">
                     ایمیل
                   </p>
 
-                  <div className="flex items-center gap-2 text-sm font-medium">
+                  <div className="
+                    flex min-w-0 items-start
+                    gap-2 text-sm font-medium
+                  ">
                     <Mail
                       size={17}
-                      className="text-[#64748B]"
+                      className="mt-0.5 shrink-0 text-[#64748B]"
                     />
 
-                    <span dir="ltr">
+                    <span
+                      dir="ltr"
+                      className="min-w-0 break-all"
+                    >
                       {customerEmail}
                     </span>
                   </div>
@@ -812,41 +1023,58 @@ export default function Profile() {
 
                 {/* Phone */}
 
-                <div>
+                <div className="min-w-0">
                   <p className="mb-2 text-xs text-[#94A3B8]">
                     شماره تلفن
                   </p>
 
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#64748B]">
-                    <Phone size={17} />
-                    {customerPhone}
+                  <div className="
+                    flex items-center gap-2
+                    text-sm font-medium text-[#64748B]
+                  ">
+                    <Phone size={17} className="shrink-0" />
+
+                    <span dir="ltr">
+                      {customerPhone}
+                    </span>
                   </div>
                 </div>
 
                 {/* Account type */}
 
-                <div>
+                <div className="min-w-0">
                   <p className="mb-2 text-xs text-[#94A3B8]">
                     نوع حساب
                   </p>
 
-                  <div className="flex items-center gap-2 text-sm font-medium">
+                  <div className="
+                    flex items-center gap-2
+                    text-sm font-medium
+                  ">
                     <BadgeCheck
                       size={17}
-                      className="text-[#2457D6]"
+                      className="shrink-0 text-[#2457D6]"
                     />
 
-                    {accountType}
+                    <span>{accountType}</span>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Favorites */}
+            {/* ======================================
+                FAVORITES
+            ====================================== */}
 
             <section
               id="favorites"
-              className="scroll-mt-24 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6"
+              className="
+                min-w-0 scroll-mt-24
+                rounded-xl border
+                border-[#E2E8F0]
+                bg-white p-3 shadow-sm
+                sm:p-6
+              "
             >
               <SectionHeading
                 title="علاقه‌مندی‌های من"
@@ -858,14 +1086,27 @@ export default function Profile() {
                 }
               />
 
-              {favoritesQuery.isLoading ||
-              favoriteProductsQuery.isLoading ? (
-                <p className="py-8 text-center text-sm text-[#64748B]">
+              {isAuthenticated &&
+              favoritesQuery.isLoading ? (
+                <p className="
+                  py-8 text-center
+                  text-sm text-[#64748B]
+                ">
                   در حال دریافت علاقه‌مندی‌ها...
+                </p>
+              ) : favoriteProductsQuery.isLoading ? (
+                <p className="
+                  py-8 text-center
+                  text-sm text-[#64748B]
+                ">
+                  در حال دریافت محصولات...
                 </p>
               ) : favoritesQuery.error ||
                 favoriteProductsQuery.error ? (
-                <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                <p className="
+                  rounded-lg bg-red-50
+                  p-3 text-sm text-red-600
+                ">
                   دریافت علاقه‌مندی‌ها ناموفق بود.
                 </p>
               ) : favoriteProducts.length === 0 ? (
@@ -874,7 +1115,11 @@ export default function Profile() {
                   icon={<Heart size={24} />}
                 />
               ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="
+                  grid min-w-0
+                  grid-cols-1 gap-3
+                  sm:grid-cols-2
+                ">
                   {favoriteProducts.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -886,11 +1131,19 @@ export default function Profile() {
               )}
             </section>
 
-            {/* Recently viewed */}
+            {/* ======================================
+                RECENTLY VIEWED
+            ====================================== */}
 
             <section
               id="recently-viewed"
-              className="scroll-mt-24 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6"
+              className="
+                min-w-0 scroll-mt-24
+                rounded-xl border
+                border-[#E2E8F0]
+                bg-white p-3 shadow-sm
+                sm:p-6
+              "
             >
               <SectionHeading
                 title="بازدیدهای اخیر"
@@ -902,14 +1155,27 @@ export default function Profile() {
                 }
               />
 
-              {historyQuery.isLoading ||
-              historyProductsQuery.isLoading ? (
-                <p className="py-8 text-center text-sm text-[#64748B]">
+              {isAuthenticated &&
+              historyQuery.isLoading ? (
+                <p className="
+                  py-8 text-center
+                  text-sm text-[#64748B]
+                ">
                   در حال دریافت تاریخچه بازدید...
+                </p>
+              ) : historyProductsQuery.isLoading ? (
+                <p className="
+                  py-8 text-center
+                  text-sm text-[#64748B]
+                ">
+                  در حال دریافت محصولات...
                 </p>
               ) : historyQuery.error ||
                 historyProductsQuery.error ? (
-                <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                <p className="
+                  rounded-lg bg-red-50
+                  p-3 text-sm text-red-600
+                ">
                   دریافت تاریخچه بازدید ناموفق بود.
                 </p>
               ) : recentProducts.length === 0 ? (
@@ -918,7 +1184,11 @@ export default function Profile() {
                   icon={<Eye size={24} />}
                 />
               ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="
+                  grid min-w-0
+                  grid-cols-1 gap-3
+                  sm:grid-cols-2
+                ">
                   {recentProducts.map((product) => (
                     <ProductCard
                       key={product.id}
@@ -930,11 +1200,19 @@ export default function Profile() {
               )}
             </section>
 
-            {/* Addresses */}
+            {/* ======================================
+                ADDRESSES
+            ====================================== */}
 
             <section
               id="addresses"
-              className="scroll-mt-24 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6"
+              className="
+                min-w-0 scroll-mt-24
+                rounded-xl border
+                border-[#E2E8F0]
+                bg-white p-3 shadow-sm
+                sm:p-6
+              "
             >
               <SectionHeading
                 title="آدرس‌های من"
@@ -952,11 +1230,17 @@ export default function Profile() {
                   icon={<MapPin size={24} />}
                 />
               ) : addressesQuery.isLoading ? (
-                <p className="py-8 text-center text-sm text-[#64748B]">
+                <p className="
+                  py-8 text-center
+                  text-sm text-[#64748B]
+                ">
                   در حال دریافت آدرس‌ها...
                 </p>
               ) : addressesQuery.error ? (
-                <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                <p className="
+                  rounded-lg bg-red-50
+                  p-3 text-sm text-red-600
+                ">
                   دریافت آدرس‌ها ناموفق بود.
                 </p>
               ) : addresses.length === 0 ? (
@@ -969,34 +1253,58 @@ export default function Profile() {
                   {addresses.map((address) => (
                     <div
                       key={address.id}
-                      className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                      className="
+                        rounded-xl border
+                        border-[#E2E8F0]
+                        bg-[#F8FAFC] p-3
+                        sm:p-4
+                      "
                     >
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="
+                        flex flex-wrap
+                        items-center justify-between
+                        gap-3
+                      ">
                         <div className="flex items-center gap-2">
                           <MapPin
                             size={18}
-                            className="text-[#2457D6]"
+                            className="shrink-0 text-[#2457D6]"
                           />
 
                           <span className="text-sm font-semibold">
-                            آدرس {address.is_default ? "پیش‌فرض" : "ذخیره‌شده"}
+                            آدرس {address.is_default
+                              ? "پیش‌فرض"
+                              : "ذخیره‌شده"}
                           </span>
                         </div>
 
                         {address.is_default && (
-                          <span className="rounded-full bg-[#DBEAFE] px-3 py-1 text-xs text-[#2457D6]">
+                          <span className="
+                            rounded-full bg-[#DBEAFE]
+                            px-3 py-1 text-xs
+                            text-[#2457D6]
+                          ">
                             پیش‌فرض
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-3 text-sm leading-7 text-[#64748B]">
+                      <p className="
+                        mt-3 break-words text-sm
+                        leading-7 text-[#64748B]
+                      ">
                         {address.full_address}
                       </p>
 
-                      <div className="mt-3 flex items-center gap-2 text-xs text-[#64748B]">
-                        <Phone size={14} />
-                        <span dir="ltr">{address.phone}</span>
+                      <div className="
+                        mt-3 flex items-center
+                        gap-2 text-xs text-[#64748B]
+                      ">
+                        <Phone size={14} className="shrink-0" />
+
+                        <span dir="ltr">
+                          {address.phone}
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -1004,15 +1312,26 @@ export default function Profile() {
               )}
             </section>
 
-            {/* Continue shopping */}
+            {/* ======================================
+                CONTINUE SHOPPING
+            ====================================== */}
 
-            <div className="flex flex-col gap-3 rounded-xl bg-[#173B8F] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div>
+            <div className="
+              flex flex-col gap-4
+              rounded-xl bg-[#173B8F]
+              p-4 text-white
+              sm:flex-row sm:items-center
+              sm:justify-between sm:p-6
+            ">
+              <div className="min-w-0">
                 <h3 className="font-bold">
                   به خرید خود ادامه دهید
                 </h3>
 
-                <p className="mt-2 text-sm text-blue-100">
+                <p className="
+                  mt-2 text-xs leading-6
+                  text-blue-100 sm:text-sm
+                ">
                   محصولات جدید کالینو را مشاهده کنید.
                 </p>
               </div>
@@ -1020,13 +1339,17 @@ export default function Profile() {
               <Link
                 to="/products/search"
                 className="
-                  inline-flex items-center justify-center gap-2
-                  rounded-lg bg-white px-5 py-3
-                  text-sm font-bold text-[#173B8F]
-                  transition hover:bg-blue-50
+                  inline-flex w-full
+                  items-center justify-center
+                  gap-2 rounded-lg bg-white
+                  px-5 py-3 text-sm font-bold
+                  text-[#173B8F] transition
+                  hover:bg-blue-50
+                  sm:w-auto
                 "
               >
                 مشاهده محصولات
+
                 <ArrowLeft size={17} />
               </Link>
             </div>

@@ -1,5 +1,6 @@
 import './App.css'
 import AppRouter from './app/router/AppRouter'
+import AppToast from './features/notifications/components/AppToast'
 
 function App() {
 
@@ -7,6 +8,7 @@ function App() {
   return (
     <>
    <AppRouter/>
+    <AppToast />
     </>
   )
 }
