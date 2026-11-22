@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
+import { useCartSync } from "@/features/cart/hooks/useCartSync";
 import type { CustomerSession } from "../types/auth.types";
 import { supabase } from "@/lib/supabase";
 
@@ -40,6 +40,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const [isLoading, setIsLoading] = useState(true);
 
+
+const cartUserId =
+  session.mode === "authenticated"
+    ? session.user.id
+    : null;
+
+useCartSync(cartUserId, isLoading);
+  
   useEffect(() => {
     const {
       data: { subscription },

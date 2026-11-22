@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { Button } from "../../../../@/components/ui/button";
 import {
@@ -45,6 +45,8 @@ const formatPrice = (price: number) => {
 };
 
 export default function Cartb() {
+  const navigate = useNavigate();
+
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
 
@@ -100,6 +102,12 @@ export default function Cartb() {
     0
   );
 
+  const handleCheckout = () => {
+    navigate("/checkout/payment", {
+      state: { shippingMethod },
+    });
+  };
+
   return (
     <main
       dir="rtl"
@@ -113,7 +121,6 @@ export default function Cartb() {
     >
       {/* PAGE HEADER */}
       <div className="mb-6 flex items-center justify-between">
-
         <div>
           <h1 className="text-lg font-bold text-[#172554] sm:text-xl">
             سبد خرید
@@ -137,7 +144,6 @@ export default function Cartb() {
           <ArrowRight size={16} />
           ادامه خرید
         </Link>
-
       </div>
 
       {/* MAIN CART LAYOUT */}
@@ -149,31 +155,27 @@ export default function Cartb() {
           lg:gap-7
         "
       >
-
-        {/* =====================================
-            MAIN CART SECTION
-            Right side on desktop
-            First section on mobile
-        ====================================== */}
-
+        {/* MAIN CART SECTION */}
         <section className="min-w-0 space-y-4">
-
           {/* CART ITEMS */}
           {items.length === 0 ? (
-
             /* EMPTY CART */
-            <Card className="
-              flex min-h-[350px]
-              flex-col items-center justify-center
-              gap-4 rounded-xl
-              border-zinc-200 bg-white
-              px-5 py-12 text-center
-            ">
-              <div className="
-                flex h-20 w-20 items-center
-                justify-center rounded-full
-                bg-[#EFF6FF]
-              ">
+            <Card
+              className="
+                flex min-h-[350px]
+                flex-col items-center justify-center
+                gap-4 rounded-xl
+                border-zinc-200 bg-white
+                px-5 py-12 text-center
+              "
+            >
+              <div
+                className="
+                  flex h-20 w-20 items-center
+                  justify-center rounded-full
+                  bg-[#EFF6FF]
+                "
+              >
                 <ShoppingBag
                   size={36}
                   className="text-[#2457D6]"
@@ -189,7 +191,7 @@ export default function Cartb() {
               </p>
 
               <Button
-                 className="
+                className="
                   mt-2 rounded-lg
                   bg-[#2457D6] text-white
                   hover:bg-[#173B8F]
@@ -200,9 +202,7 @@ export default function Cartb() {
                 </Link>
               </Button>
             </Card>
-
           ) : (
-
             /* PRODUCT CARDS */
             items.map((item) => {
               const discountedPrice = getDiscountedPrice(
@@ -225,7 +225,6 @@ export default function Cartb() {
                   "
                 >
                   <CardContent className="p-0">
-
                     <div
                       className="
                         grid
@@ -237,17 +236,18 @@ export default function Cartb() {
                         lg:items-center lg:gap-6 lg:p-6
                       "
                     >
-
                       {/* PRODUCT IMAGE */}
-                      <div className="
-                        flex h-28 w-[88px]
-                        shrink-0 items-center
-                        justify-center
-                        overflow-hidden rounded-lg
-                        bg-[#F8FAFC] p-2
-                        sm:h-32 sm:w-[120px]
-                        lg:h-36 lg:w-[150px]
-                      ">
+                      <div
+                        className="
+                          flex h-28 w-[88px]
+                          shrink-0 items-center
+                          justify-center
+                          overflow-hidden rounded-lg
+                          bg-[#F8FAFC] p-2
+                          sm:h-32 sm:w-[120px]
+                          lg:h-36 lg:w-[150px]
+                        "
+                      >
                         <img
                           src={item.thumbnail}
                           alt={item.title}
@@ -258,58 +258,69 @@ export default function Cartb() {
                       </div>
 
                       {/* PRODUCT DETAILS */}
-                      <div className="
-                        flex min-w-0 flex-col
-                        justify-center gap-3
-                        py-1
-                      ">
-
-                        <h3 className="
-                          line-clamp-2
-                          text-sm font-semibold
-                          leading-6 text-[#172554]
-                          sm:text-base
-                        ">
+                      <div
+                        className="
+                          flex min-w-0 flex-col
+                          justify-center gap-3
+                          py-1
+                        "
+                      >
+                        <h3
+                          className="
+                            line-clamp-2
+                            text-sm font-semibold
+                            leading-6 text-[#172554]
+                            sm:text-base
+                          "
+                        >
                           {item.title}
                         </h3>
 
                         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                          <Package size={14} className="text-[#2457D6]" />
+                          <Package
+                            size={14}
+                            className="text-[#2457D6]"
+                          />
                           <span>محصول انتخاب‌شده</span>
                         </div>
 
-                        {/* Discount */}
+                        {/* DISCOUNT */}
                         {item.discount_percentage > 0 && (
                           <div className="flex items-center gap-2">
-                            <span className="
-                              rounded-full
-                              bg-red-50 px-2.5 py-1
-                              text-[11px] font-semibold
-                              text-red-600
-                            ">
-                              {Number(item.discount_percentage).toLocaleString("fa-IR")}% تخفیف
+                            <span
+                              className="
+                                rounded-full
+                                bg-red-50 px-2.5 py-1
+                                text-[11px] font-semibold
+                                text-red-600
+                              "
+                            >
+                              {Number(
+                                item.discount_percentage
+                              ).toLocaleString("fa-IR")}
+                              % تخفیف
                             </span>
                           </div>
                         )}
-
                       </div>
 
                       {/* PRICE + QUANTITY + REMOVE */}
-                      <div className="
-                        col-span-2
-                        flex flex-wrap items-center
-                        justify-between gap-3
-                        border-t border-zinc-100
-                        pt-3
-                        lg:col-span-1
-                        lg:flex-col lg:items-stretch
-                        lg:justify-center lg:gap-5
-                        lg:border-r lg:border-t-0
-                        lg:border-zinc-100
-                        lg:pr-6 lg:pt-0
-                      ">
-
-                        {/* Quantity */}
+                      <div
+                        className="
+                          col-span-2
+                          flex flex-wrap items-center
+                          justify-between gap-3
+                          border-t border-zinc-100
+                          pt-3
+                          lg:col-span-1
+                          lg:flex-col lg:items-stretch
+                          lg:justify-center lg:gap-5
+                          lg:border-r lg:border-t-0
+                          lg:border-zinc-100
+                          lg:pr-6 lg:pt-0
+                        "
+                      >
+                        {/* QUANTITY */}
                         <div className="flex items-center">
                           <CartQuantitybtn
                             productId={item.productId}
@@ -317,22 +328,26 @@ export default function Cartb() {
                           />
                         </div>
 
-                        {/* Price */}
+                        {/* PRICE */}
                         <div className="text-left lg:text-right">
-                          <p className="
-                            text-base font-bold
-                            text-[#172554]
-                            tabular-nums sm:text-lg
-                          ">
+                          <p
+                            className="
+                              text-base font-bold
+                              text-[#172554]
+                              tabular-nums sm:text-lg
+                            "
+                          >
                             {formatPrice(itemTotal)}
                           </p>
 
                           {item.discount_percentage > 0 && (
-                            <p className="
-                              mt-1 text-xs
-                              text-zinc-400
-                              line-through tabular-nums
-                            ">
+                            <p
+                              className="
+                                mt-1 text-xs
+                                text-zinc-400
+                                line-through tabular-nums
+                              "
+                            >
                               {formatPrice(
                                 item.price * item.quantity
                               )}
@@ -340,10 +355,12 @@ export default function Cartb() {
                           )}
                         </div>
 
-                        {/* Remove */}
+                        {/* REMOVE */}
                         <button
                           type="button"
-                          onClick={() => removeItem(item.productId)}
+                          onClick={() =>
+                            removeItem(item.productId)
+                          }
                           className="
                             inline-flex items-center gap-1.5
                             text-xs font-semibold
@@ -355,37 +372,30 @@ export default function Cartb() {
                           <Trash2 size={15} />
                           حذف از سبد خرید
                         </button>
-
                       </div>
-
                     </div>
                   </CardContent>
                 </Card>
               );
             })
           )}
-
         </section>
 
-
-        {/* =====================================
-            ORDER SUMMARY
-            Left side on desktop
-            Below products on mobile
-        ====================================== */}
-
-        <aside className="
-          w-full min-w-0
-          lg:sticky lg:top-24
-        ">
-
-          <Card className="
-            overflow-hidden
-            rounded-xl
-            border border-zinc-200
-            bg-white shadow-none
-          ">
-
+        {/* ORDER SUMMARY */}
+        <aside
+          className="
+            w-full min-w-0
+            lg:sticky lg:top-24
+          "
+        >
+          <Card
+            className="
+              overflow-hidden
+              rounded-xl
+              border border-zinc-200
+              bg-white shadow-none
+            "
+          >
             <CardHeader className="pb-3 sm:p-6">
               <CardTitle className="text-base font-bold text-[#172554] sm:text-lg">
                 اطلاعات پرداخت
@@ -397,11 +407,11 @@ export default function Cartb() {
             </CardHeader>
 
             <CardContent className="space-y-5">
-
               {/* PRODUCT SUBTOTAL */}
               <div className="flex items-center justify-between text-sm">
                 <span className="text-zinc-600">
-                  قیمت کالاها ({totalItems.toLocaleString("fa-IR")})
+                  قیمت کالاها (
+                  {totalItems.toLocaleString("fa-IR")})
                 </span>
 
                 <span className="font-medium text-[#172554] tabular-nums">
@@ -411,7 +421,6 @@ export default function Cartb() {
 
               {/* SHIPPING */}
               <div className="space-y-3">
-
                 <Label className="text-sm font-medium text-[#172554]">
                   نحوه ارسال
                 </Label>
@@ -419,28 +428,32 @@ export default function Cartb() {
                 <Select
                   value={shippingMethod}
                   onValueChange={(value) => {
-  if (value !== null) {
-    setShippingMethod(value);
-  }
-}}
+                    if (value !== null) {
+                      setShippingMethod(value);
+                    }
+                  }}
                   disabled={items.length === 0}
                 >
-                  <SelectTrigger className="
-                    h-11 w-full
-                    border border-[#DBEAFE]
-                    bg-white text-sm
-                    text-[#172554]
-                    focus:ring-2
-                    focus:ring-[#DBEAFE]
-                  ">
+                  <SelectTrigger
+                    className="
+                      h-11 w-full
+                      border border-[#DBEAFE]
+                      bg-white text-sm
+                      text-[#172554]
+                      focus:ring-2
+                      focus:ring-[#DBEAFE]
+                    "
+                  >
                     <SelectValue placeholder="انتخاب روش ارسال" />
                   </SelectTrigger>
 
-                  <SelectContent className="
-                    border border-zinc-200
-                    bg-white text-[#172554]
-                    shadow-lg
-                  ">
+                  <SelectContent
+                    className="
+                      border border-zinc-200
+                      bg-white text-[#172554]
+                      shadow-lg
+                    "
+                  >
                     {shippingMethods.map((method) => (
                       <SelectItem
                         key={method.id}
@@ -480,34 +493,43 @@ export default function Cartb() {
               </div>
 
               {/* TOTAL */}
-              <div className="
-                flex items-center justify-between
-                border-t border-dashed
-                border-zinc-200 pt-5
-              ">
+              <div
+                className="
+                  flex items-center justify-between
+                  border-t border-dashed
+                  border-zinc-200 pt-5
+                "
+              >
                 <span className="text-sm font-semibold text-[#172554]">
                   جمع کل سفارش
                 </span>
 
-                <span className="
-                  text-lg font-bold
-                  text-[#2457D6]
-                  tabular-nums
-                ">
+                <span
+                  className="
+                    text-lg font-bold
+                    text-[#2457D6]
+                    tabular-nums
+                  "
+                >
                   {formatPrice(total)}
                 </span>
               </div>
 
               {/* SHIPPING INFORMATION */}
-              <div className="
-                flex items-start gap-3
-                rounded-lg
-                bg-[#EFF6FF]
-                p-3
-                text-xs leading-6
-                text-[#173B8F]
-              ">
-                <Info size={18} className="mt-1 shrink-0 text-[#2457D6]" />
+              <div
+                className="
+                  flex items-start gap-3
+                  rounded-lg
+                  bg-[#EFF6FF]
+                  p-3
+                  text-xs leading-6
+                  text-[#173B8F]
+                "
+              >
+                <Info
+                  size={18}
+                  className="mt-1 shrink-0 text-[#2457D6]"
+                />
 
                 <p>
                   هزینه نهایی ارسال بر اساس زمان و روش انتخاب‌شده محاسبه می‌شود.
@@ -515,29 +537,42 @@ export default function Cartb() {
               </div>
 
               {/* FEATURES */}
-              <div className="
-                space-y-3
-                border-t border-zinc-100
-                pt-4
-              ">
+              <div
+                className="
+                  space-y-3
+                  border-t border-zinc-100
+                  pt-4
+                "
+              >
                 <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Package size={16} className="text-[#2457D6]" />
+                  <Package
+                    size={16}
+                    className="text-[#2457D6]"
+                  />
                   <span>بسته‌بندی مناسب محصولات</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Shield size={16} className="text-[#2457D6]" />
+                  <Shield
+                    size={16}
+                    className="text-[#2457D6]"
+                  />
                   <span>پرداخت امن</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Truck size={16} className="text-[#2457D6]" />
+                  <Truck
+                    size={16}
+                    className="text-[#2457D6]"
+                  />
                   <span>ارسال سفارش به آدرس شما</span>
                 </div>
               </div>
 
               {/* CHECKOUT */}
               <Button
+                type="button"
+                onClick={handleCheckout}
                 className="
                   h-12 w-full
                   rounded-lg
@@ -551,14 +586,11 @@ export default function Cartb() {
                 disabled={items.length === 0}
               >
                 <CreditCard size={18} className="ml-2" />
-                ثبت سفارش
+                ادامه و ثبت اطلاعات سفارش
               </Button>
-
             </CardContent>
           </Card>
-
         </aside>
-
       </div>
     </main>
   );

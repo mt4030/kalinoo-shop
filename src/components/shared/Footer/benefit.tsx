@@ -28,7 +28,7 @@ const benefits = [
 
 export default function Benefit() {
   return (
-    <section className=" hidden sm:block  bg-white p-8 shadow-xl flex rounded ">
+    <section className=" hidden sm:block  bg-white p-8 shadow-xl sm:flex rounded ">
       {benefits.map((benefit) => (
         <div
           key={benefit.title}

@@ -11,6 +11,7 @@ import { useProduct } from "@/features/products/hooks/useProduct";
 
 import ProductFavoriteButton from "@/features/favorites/components/ProductFavoriteButton";
 import { useTrackRecentlyViewed } from "@/features/history/hooks/useTrackRecentlyViewed";
+import Reviewsection from "@/features/reviews/components/ReviewSection";
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -115,7 +116,7 @@ export default function ProductPage() {
           {/* Purchase / stock information */}
           <div
             className="
-              z-50 hidden w-full flex-col
+              z-49 hidden w-full flex-col
               rounded-[12px] border border-zinc-200
               p-5 sm:flex sm:w-64
             "
@@ -300,7 +301,7 @@ export default function ProductPage() {
           </section>
         </div>
 
-        {/* ReviewSection will be added after we build it. */}
+       <Reviewsection/>
       </div>
     </>
   );

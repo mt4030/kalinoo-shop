@@ -19,8 +19,6 @@ import SidebarFilter from "@/features/search/components/SidebarFilter";
 
 import { useSearchPageProducts } from "@/features/search/hooks/useSearchPageProducts";
 
-const MIN_PRICE = 0;
-const MAX_PRICE = 37000;
 const PAGE_SIZE = 24;
 
 const SORT_OPTIONS = [
@@ -121,23 +119,6 @@ function EmptyResultsIllustration() {
 }
 
 // --------------------------------------------------
-// READ PRICE PARAMS
-// --------------------------------------------------
-
-function readPriceParam(
-  value: string | null,
-  fallback: number
-): number {
-  if (value === null) return fallback;
-
-  const parsed = Number(value);
-
-  if (!Number.isFinite(parsed)) return fallback;
-
-  return Math.min(MAX_PRICE, Math.max(MIN_PRICE, parsed));
-}
-
-// --------------------------------------------------
 // SEARCH PAGE
 // --------------------------------------------------
 
@@ -156,19 +137,6 @@ export default function SearchPage() {
     ...new Set(searchParams.getAll("brand")),
   ];
 
-  // Price
-  const urlMinPrice = readPriceParam(
-    searchParams.get("minPrice"),
-    MIN_PRICE
-  );
-
-  const urlMaxPrice = readPriceParam(
-    searchParams.get("maxPrice"),
-    MAX_PRICE
-  );
-
-  const minPrice = Math.min(urlMinPrice, urlMaxPrice);
-  const maxPrice = Math.max(urlMinPrice, urlMaxPrice);
 
   // Rating
   const rawMinRating = searchParams.get("minRating");
@@ -270,36 +238,6 @@ export default function SearchPage() {
     });
   };
 
-  // Price
-  const handlePriceChange = (min: number, max: number) => {
-    const safeMin = Math.max(
-      MIN_PRICE,
-      Math.min(min, max, MAX_PRICE)
-    );
-
-    const safeMax = Math.min(
-      MAX_PRICE,
-      Math.max(min, max, MIN_PRICE)
-    );
-
-    setSearchParams((currentParams) => {
-      const nextParams = new URLSearchParams(currentParams);
-
-      if (safeMin > MIN_PRICE) {
-        nextParams.set("minPrice", String(safeMin));
-      } else {
-        nextParams.delete("minPrice");
-      }
-
-      if (safeMax < MAX_PRICE) {
-        nextParams.set("maxPrice", String(safeMax));
-      } else {
-        nextParams.delete("maxPrice");
-      }
-
-      return nextParams;
-    });
-  };
 
   // Rating
   const handleMinRatingChange = (
@@ -405,11 +343,8 @@ export default function SearchPage() {
     category,
     brands: selectedBrands,
 
-    minPrice:
-      minPrice > MIN_PRICE ? minPrice : undefined,
-
-    maxPrice:
-      maxPrice < MAX_PRICE ? maxPrice : undefined,
+    minPrice: undefined,
+    maxPrice: undefined,
 
     minRating,
     discountedOnly,
@@ -431,41 +366,38 @@ export default function SearchPage() {
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-7xl px-4 py-8 md:px-8"
+      className="mx-auto min-h-[calc(100dvh-8rem)] w-full max-w-7xl px-4 py-8 md:px-8"
     >
-      <div
-        className="
-          grid grid-cols-1
-          items-start gap-6
-          lg:grid-cols-[16rem_minmax(0,1fr)]
-        "
-      >
-        {/* FILTER SIDEBAR */}
-        <div className="min-w-0">
-          <SidebarFilter
-            categories={categories}
-            selectedCategory={category}
-            onCategoryChange={handleCategoryChange}
-            isCategoriesLoading={isCategoriesLoading}
-            isCategoriesError={isCategoriesError}
-            brands={brands}
-            selectedBrands={selectedBrands}
-            onBrandChange={handleBrandChange}
-            isBrandsLoading={isBrandsLoading}
-            isBrandsError={isBrandsError}
-            minPrice={minPrice}
-            maxPrice={maxPrice}
-            onPriceChange={handlePriceChange}
-            minRating={minRating}
-            onMinRatingChange={handleMinRatingChange}
-            discountedOnly={discountedOnly}
-            onDiscountedOnlyChange={handleDiscountedChange}
-            onClearFilters={handleClearFilters}
-          />
-        </div>
+   <div
+  className="
+    grid grid-cols-1
+    items-start gap-6
+    lg:grid-cols-[16rem_minmax(0,1fr)]
+  "
+>
+  {/* FILTER SIDEBAR — RIGHT SIDE */}
+  <div className="min-w-0">
+    <SidebarFilter
+      categories={categories}
+      selectedCategory={category}
+      onCategoryChange={handleCategoryChange}
+      isCategoriesLoading={isCategoriesLoading}
+      isCategoriesError={isCategoriesError}
+      brands={brands}
+      selectedBrands={selectedBrands}
+      onBrandChange={handleBrandChange}
+      isBrandsLoading={isBrandsLoading}
+      isBrandsError={isBrandsError}
+      minRating={minRating}
+      onMinRatingChange={handleMinRatingChange}
+      discountedOnly={discountedOnly}
+      onDiscountedOnlyChange={handleDiscountedChange}
+      onClearFilters={handleClearFilters}
+    />
+  </div>
 
-        {/* PRODUCTS SECTION */}
-        <main className="min-w-0">
+  {/* PRODUCTS SECTION — LEFT SIDE */}
+  <main className="min-h-[65vh] min-w-0">
 
           {/* Results Header and Sorting */}
           <div
@@ -487,8 +419,35 @@ export default function SearchPage() {
               )}
             </div>
 
-            {/* Sorting */}
-            <div className="flex items-center gap-2">
+            {/* Desktop sorting: visible options side by side */}
+            <div className="hidden flex-wrap items-center gap-2 lg:flex">
+              <span className="shrink-0 text-sm text-zinc-500">
+                مرتب‌سازی:
+              </span>
+
+              {SORT_OPTIONS.map((option) => {
+                const isSelected = sortBy === option.value;
+
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => handleSortChange(option.value)}
+                    aria-pressed={isSelected}
+                    className={`rounded-lg border px-3 py-2 text-sm transition-colors ${
+                      isSelected
+                        ? "border-[#2457D6] bg-[#2457D6] text-white"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:border-[#DBEAFE] hover:bg-[#EFF6FF] hover:text-[#173B8F]"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mobile sorting keeps the compact select */}
+            <div className="flex items-center gap-2 lg:hidden">
               <span className="shrink-0 text-sm text-zinc-500">
                 مرتب‌سازی:
               </span>
@@ -503,36 +462,20 @@ export default function SearchPage() {
               >
                 <SelectTrigger
                   dir="rtl"
-                  className="
-                    w-[190px]
-                    border border-[#DBEAFE]
-                    bg-white text-[#172554]
-                    shadow-sm
-                    focus:ring-2 focus:ring-[#DBEAFE]
-                  "
+                  className="w-[190px] border border-[#DBEAFE] bg-white text-[#172554] shadow-sm focus:ring-2 focus:ring-[#DBEAFE]"
                 >
-                  <span className="truncate">
-                    {selectedSortLabel}
-                  </span>
+                  <span className="truncate">{selectedSortLabel}</span>
                 </SelectTrigger>
 
                 <SelectContent
                   dir="rtl"
-                  className="
-                    z-[100]
-                    border border-zinc-200
-                    bg-white text-[#172554]
-                    shadow-xl
-                  "
+                  className="z-[100] border border-zinc-200 bg-white text-[#172554] shadow-xl"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <SelectItem
                       key={option.value}
                       value={option.value}
-                      className="
-                        focus:bg-[#EFF6FF]
-                        focus:text-[#173B8F]
-                      "
+                      className="focus:bg-[#EFF6FF] focus:text-[#173B8F]"
                     >
                       {option.label}
                     </SelectItem>
@@ -551,7 +494,7 @@ export default function SearchPage() {
 {isPending && !data ? (
   <div
     className="
-      flex min-h-[400px]
+      flex min-h-[400px] lg:min-h-[55vh]
       items-center justify-center
       rounded-xl border border-zinc-200
       bg-white
@@ -564,7 +507,7 @@ export default function SearchPage() {
 ) : isError && !data ? (
   <div
     className="
-      flex min-h-[400px]
+      flex min-h-[400px] lg:min-h-[55vh]
       items-center justify-center
       rounded-xl border border-zinc-200
       bg-white p-6 text-center
@@ -579,7 +522,7 @@ export default function SearchPage() {
 ) : products.length === 0 ? (
   <div
     className="
-      flex min-h-[420px]
+      flex min-h-[420px] lg:min-h-[55vh]
       flex-col items-center justify-center
       rounded-xl border border-zinc-200
       bg-white px-5 py-10 text-center

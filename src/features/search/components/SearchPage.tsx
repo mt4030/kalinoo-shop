@@ -161,26 +161,7 @@ export default function SearchPage() {
     });
   };
 
-  // Update price range after the slider is released.
-  const handlePriceChange = (min: number, max: number) => {
-    setSearchParams((currentParams) => {
-      const nextParams = new URLSearchParams(currentParams);
-
-      if (min > MIN_PRICE) {
-        nextParams.set("minPrice", String(min));
-      } else {
-        nextParams.delete("minPrice");
-      }
-
-      if (max < MAX_PRICE) {
-        nextParams.set("maxPrice", String(max));
-      } else {
-        nextParams.delete("maxPrice");
-      }
-
-      return nextParams;
-    });
-  };
+ 
 
   // Change minimum rating.
   const handleMinRatingChange = (
@@ -301,9 +282,6 @@ export default function SearchPage() {
           onBrandChange={handleBrandChange}
           isBrandsLoading={isBrandsLoading}
           isBrandsError={isBrandsError}
-          minPrice={minPrice}
-          maxPrice={maxPrice}
-          onPriceChange={handlePriceChange}
           minRating={minRating}
           onMinRatingChange={handleMinRatingChange}
           discountedOnly={discountedOnly}

@@ -1,3 +1,4 @@
+
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -23,18 +24,29 @@ export type CartItem = {
 type CartStore = {
   items: CartItem[];
 
+  // null = local guest/demo cart.
+  // UUID = cart currently associated with an authenticated user.
+  ownerId: string | null;
+
   addItem: (product: CartProduct) => void;
   removeItem: (productId: number) => void;
   updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
+
+  // Replace local items with a cart loaded or merged from Supabase.
+  replaceCart: (items: CartItem[], ownerId: string | null) => void;
+
+  // Completely reset local cart and its ownership.
+  resetCart: () => void;
 };
 
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
+      ownerId: null,
 
-      // Add a product or increase its quantity
+      // Add a product or increase its quantity.
       addItem: (product) => {
         set((state) => {
           const existingItem = state.items.find(
@@ -76,7 +88,7 @@ export const useCartStore = create<CartStore>()(
         });
       },
 
-      // Completely remove a product
+      // Completely remove a product.
       removeItem: (productId) => {
         const item = get().items.find(
           (item) => item.productId === productId
@@ -98,7 +110,7 @@ export const useCartStore = create<CartStore>()(
         });
       },
 
-      // Update quantity
+      // Update quantity.
       updateQuantity: (productId, quantity) => {
         const safeQuantity = Math.floor(quantity);
 
@@ -116,7 +128,8 @@ export const useCartStore = create<CartStore>()(
         }));
       },
 
-      // Empty the entire cart
+      // Empty cart contents but preserve the current owner.
+      // Useful after a successful checkout.
       clearCart: () => {
         const hadItems = get().items.length > 0;
 
@@ -129,10 +142,33 @@ export const useCartStore = create<CartStore>()(
           });
         }
       },
+
+      // Load a cart from Supabase or store the result of merging carts.
+      // This intentionally does not trigger notifications.
+      replaceCart: (items, ownerId) => {
+        set({
+          items,
+          ownerId,
+        });
+      },
+
+      // Reset everything, including account ownership.
+      resetCart: () => {
+        set({
+          items: [],
+          ownerId: null,
+        });
+      },
     }),
 
     {
       name: "kalinoo-guest-cart",
+
+      // Persist the cart contents and ownership information.
+      partialize: (state) => ({
+        items: state.items,
+        ownerId: state.ownerId,
+      }),
     }
   )
 );

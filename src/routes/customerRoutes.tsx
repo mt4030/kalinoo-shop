@@ -20,7 +20,8 @@ children:[
     {path:'/categories',element:<CategoriesPage/>},
     {path:'/category/:categorySlug/:subcategorySlug',element:<SubcategoryPage/>},
     {path: 'product/:id',element:<ProductPage/>}
-    ,{path: 'checkout/cart',element:<Cart/>},
+    ,{path: 'checkout/cart',element:<Cart/>} 
+    
 
 ]
         
