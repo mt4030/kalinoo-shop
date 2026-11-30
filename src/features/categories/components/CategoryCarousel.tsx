@@ -82,7 +82,7 @@ export function CarouselCategory({
     ">
       <Carousel className="rounded p-1 lg:p-5">
 
-        <h2 className="flex justify-end font-bold text-[#172554]">
+        <h2 className="flex font-bold text-[#172554]">
           {categoryData.title}
         </h2>
 

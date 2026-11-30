@@ -14,7 +14,7 @@ const Imageadfeture = () => {
     ]
 
     return (
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-2 md:p-20">
             {features.map((item, index) => (
                 <Link
                     key={index}
