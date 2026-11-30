@@ -4,7 +4,7 @@ import car from "../../../assets/categories/car.jpg"
 import cloth from "../../../assets/categories/cloth.jpg"
 import furniture from "../../../assets/categories/furnicher.jpg"
 import groceries from "../../../assets/categories/groceries.jpg"
-import laptop from "../../../assets/categories/laptop.jpg"
+import laptops from "../../../assets/categories/laptop.jpg"
 import beauty from "../../../assets/categories/beauty.jpg"
 import sports from "../../../assets/categories/sport.jpg"
 
@@ -12,22 +12,22 @@ const Category = () => {
   const categories = [
     {
       name: "کالای دیجیتال",
-      slug: "electronics",
-      img: laptop,
+      slug: "laptops",
+      img: laptops,
     },
     {
       name: "مد و پوشاک",
-      slug: "fashion",
+      slug: "womens-dresses",
       img: cloth,
     },
     {
       name: "زیبایی و مراقبت شخصی",
-      slug: "beauty-personal-care",
+      slug: "skin-care",
       img: beauty,
     },
     {
       name: "خانه و آشپزخانه",
-      slug: "home-kitchen",
+      slug: "kitchen-accessories",
       img: furniture,
     },
     {
@@ -37,7 +37,7 @@ const Category = () => {
     },
     {
       name: "ورزش و فضای باز",
-      slug: "sports-outdoors",
+      slug: "mens-shoes",
       img: sports,
     },
     {

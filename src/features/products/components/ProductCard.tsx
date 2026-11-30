@@ -1,3 +1,5 @@
+
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 
@@ -13,6 +15,8 @@ type ProductCardProps = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
+  const [imageError, setImageError] = useState(false);
+
   const price = Number(product.price);
   const discount = Number(product.discount_percentage) || 0;
 
@@ -40,17 +44,27 @@ const ProductCard = ({ product }: ProductCardProps) => {
       "
     >
       {/* PRODUCT IMAGE */}
-      <div className="
-        flex h-50 shrink-0
-        items-center justify-center
-        bg-[#F8FAFC] p-4
-      ">
-        <img
-          src={product.thumbnail}
-          alt={product.title}
-          className="h-full w-full object-contain"
-          loading="lazy"
-        />
+      <div
+        className="
+          flex h-50 shrink-0
+          items-center justify-center
+          bg-[#F8FAFC] p-4
+        "
+      >
+        {product.thumbnail && !imageError ? (
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="h-full w-full object-contain"
+            loading="lazy"
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-zinc-400">
+            <span className="text-4xl">📦</span>
+            <span className="text-xs">تصویر موجود نیست</span>
+          </div>
+        )}
       </div>
 
       {/* PRODUCT DETAILS */}
@@ -58,18 +72,19 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
         {/* TITLE AND RATING */}
         <div>
-          <p className="
-            line-clamp-2
-            text-sm font-medium
-            leading-5 text-[#172554]
-            sm:text-base
-          ">
+          <p
+            className="
+              line-clamp-2
+              text-sm font-medium
+              leading-5 text-[#172554]
+              sm:text-base
+            "
+          >
             {product.title}
           </p>
 
           {/* RATING */}
           <div className="mt-2 flex items-center gap-1.5">
-
             {hasRating ? (
               <>
                 <Star
@@ -78,10 +93,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
                   className="fill-[#F5B301] text-[#F5B301]"
                 />
 
-                <span className="
-                  text-xs font-semibold
-                  tabular-nums text-zinc-700
-                ">
+                <span
+                  className="
+                    text-xs font-semibold
+                    tabular-nums text-zinc-700
+                  "
+                >
                   {rating.toLocaleString("fa-IR", {
                     maximumFractionDigits: 1,
                   })}
@@ -96,7 +113,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
                 بدون امتیاز
               </span>
             )}
-
           </div>
         </div>
 
@@ -105,36 +121,40 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
           {/* ORIGINAL PRICE AND DISCOUNT */}
           <div className="flex items-center gap-2">
-
             {discount > 0 && (
               <>
-                <span className="
-                  text-xs text-zinc-400
-                  line-through tabular-nums
-                ">
+                <span
+                  className="
+                    text-xs text-zinc-400
+                    line-through tabular-nums
+                  "
+                >
                   {price.toLocaleString("fa-IR")}
                 </span>
 
-                <span className="
-                  flex items-center justify-center
-                  rounded-full bg-[#DC2626]
-                  px-2 py-1
-                  text-[10px] font-semibold
-                  text-white
-                ">
-                  {discount.toLocaleString("fa-IR")}% 
+                <span
+                  className="
+                    flex items-center justify-center
+                    rounded-full bg-[#DC2626]
+                    px-2 py-1
+                    text-[10px] font-semibold
+                    text-white
+                  "
+                >
+                  {discount.toLocaleString("fa-IR")}%
                 </span>
               </>
             )}
-
           </div>
 
           {/* FINAL PRICE */}
-          <div className="
-            mt-2 flex items-center gap-2
-            text-lg font-bold text-[#172554]
-            sm:text-xl
-          ">
+          <div
+            className="
+              mt-2 flex items-center gap-2
+              text-lg font-bold text-[#172554]
+              sm:text-xl
+            "
+          >
             <span className="text-xs font-medium text-zinc-500">
               تومان
             </span>
@@ -145,7 +165,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
               })}
             </span>
           </div>
-
         </div>
       </div>
     </Link>

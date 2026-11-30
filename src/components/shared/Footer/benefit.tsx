@@ -1,6 +1,6 @@
-import FastDelivery from "../../../assets/FastDelivery.webp";
-import Warranty from "../../../assets/Warranty.webp";
-import Support from "../../../assets/Support.webp";
+import FastDelivery from "../../../assets/footer/FastDelivery.png";
+import Warranty from "../../../assets/footer/Warranty.png";
+import Support from "../../../assets/footer/Support.png";
 
 const benefits = [
   {

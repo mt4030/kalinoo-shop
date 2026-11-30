@@ -1,4 +1,4 @@
-import snapplogo from "../../../assets/snapp-box-logo.svg";
+import kalinooboxlogo from '../../../assets/icons/kalinooboxlogo.png'
 
 
 export default function Desktopfotter(){
@@ -88,11 +88,12 @@ return(
             </p>
           </div>
 
-          <div className="mt-6 flex items-center  gap-4 border-t border-zinc-200 pt-5">
+          <div className="mt-6 flex items-center   gap-4   border-zinc-200 pt-5">
             <img
-              src={snapplogo}
-              className="w-20 shrink-0 "
+              src={kalinooboxlogo}
+              className="w-20 shrink-0 rounded-full"
               alt="Snapp Box"
+
             />
 
             <p className="text-sm font-medium leading-6 text-zinc-600">

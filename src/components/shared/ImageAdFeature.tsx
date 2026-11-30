@@ -1,28 +1,35 @@
-import a from '../../assets/feture-1.webp'
-import b from '../../assets/feture-2.webp'
-import c from '../../assets/feture-3.webp'
-import d from '../../assets/feture-4.webp'
+import { Link } from 'react-router-dom'
 
-const Imageadfeture =()=>{
+import a from '../../assets/images/feture-1.png'
+import b from '../../assets/images/feture-2.png'
+import c from '../../assets/images/feture-3.png'
+import d from '../../assets/images/feture-4.png'
 
+const Imageadfeture = () => {
+    const features = [
+        { image: a, category: 'womens-jewellery', alt: 'Jewelry' },
+        { image: b, category: 'mobile-accessories', alt: 'Power bank' },
+        { image: c, category: 'skin-care', alt: 'Beauty products' },
+        { image: d, category: 'womens-shoes', alt: 'Women shoes and bags' },
+    ]
 
-
-    return(
-        <div className="grid gap-2    grid-cols-2 md:grid-cols-4">
-            <div>
-<img src={a} alt="" />
-            </div>
-            <div>
-<img src={b} alt="" />
-            </div>
-            <div>
-<img src={c} alt="" />
-            </div>
-            <div>
-                <img src={d} alt="" />
-            </div>
+    return (
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-2">
+            {features.map((item, index) => (
+                <Link
+                    key={index}
+                    to={`/products/search?category=${item.category}`}
+                    className="block overflow-hidden rounded-lg"
+                >
+                    <img
+                        src={item.image}
+                        alt={item.alt}
+                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                </Link>
+            ))}
         </div>
     )
 }
 
-export default Imageadfeture 
+export default Imageadfeture

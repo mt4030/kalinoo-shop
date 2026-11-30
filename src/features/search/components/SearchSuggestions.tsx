@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import suggestionim from "../../../assets/suggestion.gif";
+import suggestionim from "../../../assets/search_suggestion/suggestion.jpg";
 
 type SearchProduct = {
   id: number;
@@ -86,8 +86,8 @@ const SearchSuggetion = ({
         <div className="flex items-start gap-3">
           {[
             { label: "آیفون", query: "iphone" },
-            { label: "لپ‌تاپ", query: "laptop" },
-            { label: "هدفون", query: "headphone" },
+            { label: "لپ‌تاپ", query: "laptops" },
+            { label: "مبلمان", query: "furniture" },
           ].map((item) => (
             <Link
               key={item.query}
