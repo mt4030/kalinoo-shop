@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
-
+import { useLocation } from "react-router-dom";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import CartQuantitybtn from "./cartbtn";
 
@@ -16,7 +16,9 @@ export default function CartLink({
   variant = "header",
 }: CartLinkProps) {
   const items = useCartStore((state) => state.items);
+const location = useLocation();
 
+const isCartPage = location.pathname.startsWith("/checkout/cart");
   const isMobile = variant === "mobile";
 
   const totalQuantity = items.reduce(
@@ -83,7 +85,7 @@ export default function CartLink({
       </Link>
 
       {/* Desktop Cart Preview */}
-      {!isMobile && (
+      {!isMobile && !isCartPage && (
         <div
           className="
             invisible pointer-events-none

@@ -38,10 +38,7 @@ import { useCartStore } from "@/features/cart/store/cartStore";
 import type { ShippingMethod } from "@/types";
 
 const formatPrice = (price: number) => {
-  return `$${price.toLocaleString("fa-IR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  return `${Math.round(price).toLocaleString("fa-IR")} تومان`;
 };
 
 export default function Cartb() {
@@ -70,10 +67,7 @@ export default function Cartb() {
   ];
 
   // Calculate discounted product price
-  const getDiscountedPrice = (
-    price: number,
-    discount: number
-  ) => {
+  const getDiscountedPrice = (price: number, discount: number) => {
     return price * (1 - discount / 100);
   };
 
@@ -89,9 +83,8 @@ export default function Cartb() {
 
   const shipping =
     items.length > 0
-      ? shippingMethods.find(
-          (method) => method.id === shippingMethod
-        )?.price ?? 0
+      ? shippingMethods.find((method) => method.id === shippingMethod)
+          ?.price ?? 0
       : 0;
 
   const total = subtotal + shipping;
@@ -402,7 +395,7 @@ export default function Cartb() {
               </CardTitle>
 
               <CardDescription className="text-xs leading-6 text-zinc-500">
-                تمامی قیمت‌ها به دلار محاسبه شده‌اند.
+                تمامی قیمت‌ها به تومان محاسبه شده‌اند.
               </CardDescription>
             </CardHeader>
 
@@ -486,9 +479,7 @@ export default function Cartb() {
                 </span>
 
                 <span className="font-medium text-[#172554] tabular-nums">
-                  {items.length > 0
-                    ? formatPrice(shipping)
-                    : formatPrice(0)}
+                  {formatPrice(shipping)}
                 </span>
               </div>
 

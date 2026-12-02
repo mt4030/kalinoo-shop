@@ -1,7 +1,7 @@
-import skincare from '../../../assets/hero_carousel/skincare.png'
-import womensjewellery from '../../../assets/hero_carousel/womensjewellery.png'
-import groceries from '../../../assets/hero_carousel/groceries.png'
-import laptops from '../../../assets/hero_carousel/laptops.png'
+import skincare from '../../../assets/hero_carousel/skincare.jpg'
+import womensjewellery from '../../../assets/hero_carousel/womensjewellery.jpg'
+import groceries from '../../../assets/hero_carousel/groceries.jpg'
+import laptops from '../../../assets/hero_carousel/laptops.jpg'
 
 export const slides = [
   { id: 1, image: skincare, link: "/products/search?category=skin-care" },

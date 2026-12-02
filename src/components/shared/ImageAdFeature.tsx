@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
-import a from '../../assets/images/feture-1.png'
-import b from '../../assets/images/feture-2.png'
-import c from '../../assets/images/feture-3.png'
-import d from '../../assets/images/feture-4.png'
+import a from '../../assets/images/feture-1.jpg'
+import b from '../../assets/images/feture-2.jpg'
+import c from '../../assets/images/feture-3.jpg'
+import d from '../../assets/images/feture-4.jpg'
 
 const Imageadfeture = () => {
     const features = [

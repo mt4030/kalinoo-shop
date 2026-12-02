@@ -16,7 +16,7 @@ export default function MobileBottomNav() {
     >
       <div className="mx-auto flex max-w-md items-center justify-around px-2 py-2">
 
-        {/* فروشگاه */}
+   
         <Link
           to="/"
           className="flex min-w-16 flex-col items-center gap-1 text-zinc-600 transition hover:text-[#2457D6]"
@@ -27,7 +27,7 @@ export default function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* دسته بندی */}
+     
         <Link
           to="/categories"
           className="flex min-w-16 flex-col items-center gap-1 text-zinc-600 transition hover:text-[#2457D6]"
@@ -38,10 +38,10 @@ export default function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* سبد خرید */}
+  
         <CartLink variant="mobile" />
 
-        {/* حساب کاربری */}
+  
         <AccountMenu variant="mobile" />
 
       </div>

@@ -53,21 +53,35 @@ export function CarouselCategory({
   // TypeScript now knows category is a valid key.
   const categoryData = categoryCarouselData[category];
 
-  if (isPending) {
-    return (
-      <p className="my-5 text-sm text-zinc-500">
-        Loading {categoryData.title}...
-      </p>
-    );
-  }
+if (isPending) {
+  return (
+    <div className="my-8 flex items-center gap-3">
+      <div className="flex items-center gap-1.5">
+        {[0, 1, 2].map((dot) => (
+          <span
+            key={dot}
+            className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#2457D6]"
+            style={{
+              animationDelay: `${dot * 0.15}s`,
+            }}
+          />
+        ))}
+      </div>
 
-  if (isError) {
-    return (
-      <p className="my-5 text-sm text-red-500">
-        {error.message}
+      <p className="text-sm font-medium text-[#173B8F]">
+        در حال بارگذاری {categoryData.title}...
       </p>
-    );
-  }
+    </div>
+  );
+}
+
+if (isError) {
+  return (
+    <p className="my-5 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
+      {error.message}
+    </p>
+  );
+}
 
   const products = data ?? [];
 
@@ -80,47 +94,57 @@ export function CarouselCategory({
       my-8 shadow-sm
       md:border md:border-gray-200 md:p-5
     ">
-      <Carousel className="rounded p-1 lg:p-5">
+      <Carousel dir="rtl"
+  opts={{
+    direction: "rtl",
+    align: "start",
+  }}
+  className="rounded p-1 lg:p-5">
 
         <h2 className="flex font-bold text-[#172554]">
           {categoryData.title}
         </h2>
 
-        <CarouselContent className="-ml-1 mt-4">
+    <CarouselContent className="-ms-1 mt-4">
+  {products.map((product) => (
+    <CarouselItem
+      key={product.id}
+      className="
+        basis-1/2 ps-1
+        md:basis-1/4
+        lg:basis-1/6
+      "
+    >
+      <div className="p-1">
+        <ProductCard product={product} />
+      </div>
+    </CarouselItem>
+  ))}
+</CarouselContent>
 
-          {products.map((product) => (
-            <CarouselItem
-              key={product.id}
-              className="
-                basis-1/2 pl-1
-                md:basis-1/4
-                lg:basis-1/6
-              "
-            >
-              <div className="p-1">
-                <ProductCard product={product} />
-              </div>
-            </CarouselItem>
-          ))}
+<CarouselPrevious
+  className="
+    bottom-100 left-40 hidden
+    translate-y-0 rounded
+    border-[#173B8F]
+    hover:bg-[#DBEAFE]
+    hover:text-gray-900
+    [&_svg]:rotate-180
+    sm:block
+  "
+/>
 
-        </CarouselContent>
+<CarouselNext
+  className="
+    bottom-100 left-30 right-auto
+    hidden rounded
+    hover:bg-[#DBEAFE]
+    hover:text-gray-900
+    [&_svg]:rotate-180
+    sm:block
+  "
+/>
 
-        <CarouselPrevious className="
-          bottom-100 left-30 hidden
-          translate-y-0 rounded
-          border-[#173B8F]
-          hover:bg-[#DBEAFE]
-          hover:text-gray-900
-          sm:block
-        " />
-
-        <CarouselNext className="
-          bottom-100 left-40 right-auto
-          hidden rounded
-          hover:bg-[#DBEAFE]
-          hover:text-gray-900
-          sm:block
-        " />
 
       </Carousel>
     </div>

@@ -1,4 +1,4 @@
-import kalinooboxlogo from '../../../assets/icons/kalinooboxlogo.png'
+import kalinooboxlogo from '../../../assets/icons/kalinooboxlogo.jpg'
 
 
 export default function Desktopfotter(){

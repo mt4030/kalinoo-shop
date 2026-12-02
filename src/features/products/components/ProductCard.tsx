@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 
+import NotAvailable from "../../../assets/images/NotAvailable.jpg";
+
 type ProductCardProps = {
   product: {
     id: number;
@@ -15,6 +17,7 @@ type ProductCardProps = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
+  const [imageLoading, setImageLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
   const price = Number(product.price);
@@ -29,6 +32,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
     product.rating !== undefined &&
     product.rating !== "" &&
     Number.isFinite(rating);
+
+  const hasThumbnail = Boolean(product.thumbnail);
 
   return (
     <Link
@@ -46,24 +51,49 @@ const ProductCard = ({ product }: ProductCardProps) => {
       {/* PRODUCT IMAGE */}
       <div
         className="
-          flex h-50 shrink-0
+          relative flex h-50 shrink-0
           items-center justify-center
-          bg-[#F8FAFC] p-4
+          overflow-hidden bg-[#F8FAFC] p-4
         "
       >
-        {product.thumbnail && !imageError ? (
+        {/* LOADING SPINNER */}
+        {hasThumbnail && imageLoading && !imageError && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div
+              className="
+                h-9 w-9 rounded-full
+                border-[3px] border-[#DBEAFE]
+                border-t-[#2457D6]
+                animate-spin
+              "
+            />
+          </div>
+        )}
+
+        {/* PRODUCT IMAGE */}
+        {hasThumbnail && !imageError ? (
           <img
             src={product.thumbnail}
             alt={product.title}
-            className="h-full w-full object-contain"
+            className={`
+              h-full w-full object-contain
+              transition-opacity duration-300
+              ${imageLoading ? "opacity-0" : "opacity-100"}
+            `}
             loading="lazy"
-            onError={() => setImageError(true)}
+            onLoad={() => setImageLoading(false)}
+            onError={() => {
+              setImageLoading(false);
+              setImageError(true);
+            }}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-zinc-400">
-            <span className="text-4xl">📦</span>
-            <span className="text-xs">تصویر موجود نیست</span>
-          </div>
+          /* FALLBACK IMAGE */
+          <img
+            src={NotAvailable}
+            alt="تصویر موجود نیست"
+            className="h-full w-full object-contain"
+          />
         )}
       </div>
 
