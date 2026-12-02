@@ -21,9 +21,9 @@ return(
  onMouseEnter={() => setIsMenuOpen(true)}
   onMouseLeave={() => setIsMenuOpen(false)}>
   <div className="relative font-semibold pl-6 after:absolute after:left-0 after:top-1/2 after:h-4 after:w-px after:-translate-y-1/2 after:bg-gray-200 after:content-['']">
-    
-    دسته بندی کالا ها
     <Menu className="inline-block ml-2 align-middle" size={24} />
+    دسته بندی کالا ها
+    
   </div>
   
    {isMenuOpen && <CategoriesMenu />}

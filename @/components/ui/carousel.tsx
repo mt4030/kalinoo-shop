@@ -157,6 +157,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
   return (
     <div
+    dir="rtl"
       role="group"
       aria-roledescription="slide"
       data-slot="carousel-item"

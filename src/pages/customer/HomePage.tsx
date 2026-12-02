@@ -21,9 +21,7 @@ return(
 <Imageadfeture/>
 <CarouselCategory category="groceries" />
 <Category/>
-<CarouselCategory category="groceries" />
 <CarouselCategory category="laptops" />
-<Imageadfeture/>
 <CarouselCategory category="sunglasses" />
 </div>
 

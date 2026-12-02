@@ -12,7 +12,7 @@ const Searchform=({setInput,handleSubmit,handelfocus,input,setIsSearchOpen,isSea
          
            
       <input type="text"
-       className="bg-gray-100 p-2 z-49  w-full max-w-4xl rounded-2xl text-right pr-10  cursor-pointer " 
+       className="bg-gray-100 p-2 z-49  w-full max-w-4xl required maxLength={100} rounded-2xl text-right pr-10  cursor-pointer " 
        placeholder="جستجو در کالینو شاپ" 
         onChange={(e) => setInput(e.target.value)}
        onFocus={handelfocus}

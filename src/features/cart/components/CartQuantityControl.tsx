@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
-
+import { createPortal } from "react-dom";
 import { useCartStore } from "@/features/cart/store/cartStore";
 
 type CartQuantityControlProps = {
@@ -84,84 +84,70 @@ export default function CartQuantitybtn({
       </div>
 
       {/* Delete Confirmation */}
-      {isConfirmOpen && (
-        <div
-          dir="rtl"
-          className="
-            fixed inset-0 z-[300]
-            flex items-center justify-center
-            bg-black/40 p-4 backdrop-blur-[2px]
-          "
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setIsConfirmOpen(false);
-            }
-          }}
-        >
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="delete-dialog-title"
-            aria-describedby="delete-dialog-description"
-            className="
-              w-full max-w-sm rounded-2xl
-              bg-white p-5 shadow-2xl
-            "
-          >
-            <div className="
-              mb-4 flex h-12 w-12 items-center
-              justify-center rounded-full bg-rose-50
-              text-rose-600
-            ">
-              <Trash2 size={23} />
-            </div>
-
-            <h3
-              id="delete-dialog-title"
-              className="text-base font-bold text-zinc-900"
-            >
-              حذف محصول از سبد خرید؟
-            </h3>
-
-            <p
-              id="delete-dialog-description"
-              className="mt-2 text-sm leading-7 text-zinc-500"
-            >
-              آیا مطمئن هستید که می‌خواهید این محصول را
-              به طور کامل از سبد خرید حذف کنید؟
-            </p>
-
-            <div className="mt-6 flex gap-3">
-              <button
-                type="button"
-                onClick={() => setIsConfirmOpen(false)}
-                className="
-                  flex-1 rounded-xl border
-                  border-zinc-200 bg-white
-                  py-3 text-sm font-semibold
-                  text-zinc-700 transition
-                  hover:bg-zinc-50
-                "
-              >
-                انصراف
-              </button>
-
-              <button
-                type="button"
-                onClick={handleConfirmRemove}
-                className="
-                  flex-1 rounded-xl bg-rose-600
-                  py-3 text-sm font-semibold
-                  text-white transition
-                  hover:bg-rose-700
-                "
-              >
-                بله، حذف شود
-              </button>
-            </div>
-          </div>
+      {/* Delete Confirmation */}
+{isConfirmOpen &&
+  createPortal(
+    <div
+      dir="rtl"
+      className="
+        fixed inset-0 z-[9999]
+        flex items-center justify-center
+        bg-black/40 p-4
+        backdrop-blur-md
+      "
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          setIsConfirmOpen(false);
+        }
+      }}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description"
+        className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl"
+      >
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+          <Trash2 size={23} />
         </div>
-      )}
+
+        <h3
+          id="delete-dialog-title"
+          className="text-base font-bold text-zinc-900"
+        >
+          حذف محصول از سبد خرید؟
+        </h3>
+
+        <p
+          id="delete-dialog-description"
+          className="mt-2 text-sm leading-7 text-zinc-500"
+        >
+          آیا مطمئن هستید که می‌خواهید این محصول را
+          به طور کامل از سبد خرید حذف کنید؟
+        </p>
+
+        <div className="mt-6 flex gap-3">
+          <button
+            type="button"
+            onClick={() => setIsConfirmOpen(false)}
+            className="flex-1 rounded-xl border border-zinc-200 bg-white py-3 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50"
+          >
+            انصراف
+          </button>
+
+          <button
+            type="button"
+            onClick={handleConfirmRemove}
+            className="flex-1 rounded-xl bg-rose-600 py-3 text-sm font-semibold text-white transition hover:bg-rose-700"
+          >
+            بله، حذف شود
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body
+  )}
     </>
   );
 }

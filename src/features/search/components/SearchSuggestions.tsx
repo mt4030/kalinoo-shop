@@ -56,7 +56,7 @@ const SearchSuggetion = ({
                 key={product.id}
                 to={`/products/search?q=${encodeURIComponent(searchValue)}`}
                 onClick={() => setIsSearchOpen(false)}
-                className="flex items-center justify-between gap-3 rounded-xl p-3 transition hover:bg-gray-100 hover:shadow-sm"
+                className="flex items-center  gap-3 rounded-xl p-3 transition hover:bg-gray-100 hover:shadow-sm"
               >
                 <img
                   src={product.thumbnail ?? ""}
@@ -93,15 +93,16 @@ const SearchSuggetion = ({
               key={item.query}
               to={`/products/search?q=${item.query}`}
               onClick={() => setIsSearchOpen(false)}
-              className="font-bold text-purple-600 transition hover:text-purple-800 hover:underline"
+              className="font-semibold text-purple-600 transition hover:text-purple-800 hover:underline"
             >
               {item.label}
             </Link>
           ))}
         </div>
       </div>
-
-      <img src={suggestionim} alt="" />
+ <Link to={'/products/search?category=womens-jewellery'} >
+      <img src={suggestionim} alt="popular suggetion" className="rounded-[18px] md:mt-10"/>
+      </Link>
     </section>
   );
 };

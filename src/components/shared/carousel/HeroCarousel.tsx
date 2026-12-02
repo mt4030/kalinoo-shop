@@ -21,6 +21,7 @@ const [api, setApi] = useState<CarouselApi>()
     <Carousel className="w-full  mb-20"
   opts={{
     loop: true,
+    direction: "rtl"
   }}
   plugins={[
     Autoplay({

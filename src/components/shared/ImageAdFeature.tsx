@@ -14,21 +14,21 @@ const Imageadfeture = () => {
     ]
 
     return (
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-2 md:p-20">
-            {features.map((item, index) => (
-                <Link
-                    key={index}
-                    to={`/products/search?category=${item.category}`}
-                    className="block overflow-hidden rounded-lg"
-                >
-                    <img
-                        src={item.image}
-                        alt={item.alt}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                </Link>
-            ))}
-        </div>
+     <div className="mx-auto grid grid-cols-2 gap-2 md:max-w-full md:grid-cols-4 md:p-8">
+  {features.map((item, index) => (
+    <Link
+      key={index}
+      to={`/products/search?category=${item.category}`}
+      className="block overflow-hidden rounded-lg"
+    >
+      <img
+        src={item.image}
+        alt={item.alt}
+        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+      />
+    </Link>
+  ))}
+</div>
     )
 }
 
