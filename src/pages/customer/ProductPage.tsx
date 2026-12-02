@@ -51,23 +51,37 @@ export default function ProductPage() {
     );
   }
 
-  // Loading state
-  if (isPending) {
-    return (
-      <p className="p-6 text-center text-zinc-500">
+
+if (isPending) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 p-6">
+      <div className="flex items-center gap-2">
+        {[0, 1, 2].map((dot) => (
+          <span
+            key={dot}
+            className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#2457D6]"
+            style={{ animationDelay: `${dot * 0.15}s` }}
+          />
+        ))}
+      </div>
+
+      <p className="text-sm font-medium text-[#173B8F]">
         در حال بارگذاری محصول...
       </p>
-    );
-  }
+    </div>
+  );
+}
 
-  // Error state
-  if (isError) {
-    return (
-      <p className="p-6 text-center text-red-600">
+
+if (isError) {
+  return (
+    <div className="mx-auto my-6 max-w-md rounded-xl border border-red-100 bg-red-50 p-5 text-center">
+      <p className="text-sm font-medium text-red-600">
         {error.message}
       </p>
-    );
-  }
+    </div>
+  );
+}
 
   // Product not found
   if (!data) {
